@@ -5,7 +5,7 @@ import StudentList from "./components/StudentList";
 import "./App.css";
 
 function App(){
-  const [students, setStudents] = useState([
+  const [students] = useState([
     {
       name: "Bekele",
       id: "ugr/10000/17",
@@ -24,7 +24,7 @@ function App(){
     {
       name: "Chala",
       id: "ugr/100002/17",
-      email: "chala2gmail.com",
+      email: "chala2@gmail.com",
       course: "Civil Engineering",
       avatar: "Ch"
     },
@@ -39,13 +39,13 @@ function App(){
 
   const [search, setSearch] = useState("");
   const filteredStud = students.filter((student) => 
-  student.name.lowercase().includes(search.toLowerCase()) ||
-  student.course.lowerCase().include(search.toLowerCase())
+  student.name.toLowerCase().includes(search.toLowerCase()) ||
+  student.course.toLowerCase().includes(search.toLowerCase())
 );
   return (
     <div>
       <Header />
-      <main calssName="container">
+      <main className="container">
         <SearchBar search={search} setSearch={setSearch} />
         <StudentList students={filteredStud} />
       </main>
